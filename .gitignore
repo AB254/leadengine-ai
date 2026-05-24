@@ -9,3 +9,4 @@ logs/
 *.png
 screenshot.py
 run_auto.py
+.playwright_installed
