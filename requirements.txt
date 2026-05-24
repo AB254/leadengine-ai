@@ -1,0 +1,14 @@
+playwright
+beautifulsoup4
+requests
+aiohttp
+aiofiles
+pandas
+tldextract
+fake-useragent
+tenacity
+lxml
+openpyxl
+pydantic
+python-dotenv
+rich
