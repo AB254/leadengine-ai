@@ -1,17 +1,9 @@
 import sys
 import os
-import subprocess
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-# Auto-install Playwright browser on first run (needed for cloud deploy)
-_pw_marker = os.path.join(os.path.dirname(__file__), ".playwright_installed")
-if not os.path.exists(_pw_marker):
-    subprocess.run([sys.executable, "-m", "playwright", "install", "chromium"], check=False)
-    os.makedirs(os.path.dirname(_pw_marker) or ".", exist_ok=True)
-    open(_pw_marker, "w").close()
 
 import streamlit as st
 import asyncio
@@ -256,9 +248,9 @@ async def run_scraping_pipeline(niches_list, city_val, state_val, max_res, do_we
     lead_scorer = LeadScorer()
 
     try:
-        add_log("Launching headless browser...", "info")
+        add_log("Initializing search engine...", "info")
         await maps_scraper.start_browser()
-        add_log("Browser ready", "ok")
+        add_log("Search engine ready", "ok")
 
         for niche in niches_list:
             add_log(f"Searching: {niche} in {city_val}, {state_val}", "info")
